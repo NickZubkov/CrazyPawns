@@ -1,3 +1,7 @@
 {
-	"name": "Template"
+	"name": "Template",
+	"references": [
+		"Zenject",
+		"UniRx"
+	]
 }

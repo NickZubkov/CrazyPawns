@@ -8,12 +8,20 @@ namespace CrazyPawn
         [SerializeField] private CrazyPawnSettings _settings;
         [SerializeField] private CrazyPawnExtraSettings _extraSettings;
         [SerializeField] private Camera _camera;
+        [SerializeField] private GameObject _pawnPrefab;
 
         public override void InstallBindings()
         {
             Container.BindInstance(_settings);
             Container.BindInstance(_extraSettings);
             Container.BindInstance(_camera);
+
+            Container.BindFactory<Pawn, PawnFactory>()
+                .FromComponentInNewPrefab(_pawnPrefab)
+                .UnderTransformGroup("Pawns");
+
+            Container.BindInterfacesAndSelfTo<PawnRegistry>().AsSingle();
+            Container.BindInterfacesAndSelfTo<PawnSpawner>().AsSingle();
         }
     }
 }

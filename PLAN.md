@@ -15,14 +15,14 @@
 
 ## 1. Каркас DI (Zenject)
 - [x] `SceneContext` на сцене `PawnField` (+ объект `GameInstaller`, привязан в `_monoInstallers`)
-- [x] `MonoInstaller`: бинд `CrazyPawnSettings` (+ `CrazyPawnExtraSettings`, камера сцены)
-- [ ] Фабрика фигур (`PlaceholderFactory<Pawn>` / кастомная)
-- [ ] Сервисы как биндинги: спавнер, обработчик ввода, система соединений
+- [x] `MonoInstaller` (`CrazyPawnInstaller`): бинд `CrazyPawnSettings` (+ `CrazyPawnExtraSettings`, камера сцены, префаб)
+- [x] Фабрика фигур (`PawnFactory : PlaceholderFactory<Pawn>`, `FromComponentInNewPrefab`)
+- [~] Сервисы как биндинги: спавнер (`PawnSpawner`) и реестр (`PawnRegistry`) готовы; ввод/соединения — этапы 3–4
 
 ## 2. Спавн фигур  *(обязательно)*
-- [ ] Спавн `InitialPawnCount` фигур
-- [ ] Равномерно по диску радиуса `InitialZoneRadius`: `r = R * sqrt(Random.value)`
-- [ ] Плоскость Y=0, пересечения допустимы
+- [x] Спавн `InitialPawnCount` фигур
+- [x] Равномерно по диску радиуса `InitialZoneRadius`: `r = R * sqrt(Random.value)` (`GeometryUtils.RandomPointInDisk`)
+- [x] Плоскость Y=0, пересечения допустимы
 
 ## 3. Перемещение и удаление  *(обязательно)*
 - [ ] Драг ЛКМ за ТЕЛО (raycast по телу)
@@ -70,6 +70,15 @@
   с привязанным `GameInstaller`. Проверка: компиляция без ошибок, вход в Play чистый,
   контейнер собирается. *Дальше:* Этап 2 — фигура (`Pawn`/`Connector`) + спавн.
   *Открытых вопросов нет.*
+- **Сессия 2 (Этап 2 — фигура и спавн).** `GeometryUtils.RandomPointInDisk`; компоненты
+  `Pawn`/`Connector` (сериализованные ссылки, без `GetComponent`); `IPawnRegistry`/
+  `PawnRegistry` (резолв по `GameObject`, не по `Collider`); `PawnFactory`; `PawnSpawner`
+  (`IInitializable`). Инсталлер: биндинг фабрики (`FromComponentInNewPrefab`) + реестра +
+  спавнера. Создан **вариант** префаба `PawnVariant.prefab` (через `PrefabUtility
+  .SaveAsPrefabAsset` на связанном инстансе) с навешенными компонентами и привязками.
+  Проверка: на старте 7 фигур, Console чист, контейнер собран. Правки пользователя:
+  `_`-префикс полей, камера через сериализованную ссылку + `BindInstance`, `public` у
+  членов интерфейсов. *Дальше:* Этап 3 — ввод (UniRx) + перемещение + удаление.
 
 ## Открытые вопросы / решения
 - **Инъекция по интерфейсам — соразмерно:** потребляемые сервисы (`IInputService`,
@@ -77,6 +86,10 @@
   (спавнер, драг, доска-вью) — через `BindInterfacesAndSelfTo` без доменного интерфейса.
 - **Без `GetComponent`:** ссылки сериализуются в инспекторе варианта префаба; резолв
   «коллайдер→объект» через словарь в `IPawnRegistry`; материалы кешируются в `Awake`.
+- **Резолв raycast по `GameObject`, а не по `Collider`:** `Connector` не хранит ссылку на
+  коллайдер; реестр ключует словари по `gameObject` (коллайдер и логический компонент на
+  одном GO, `hit.collider.gameObject == connector.gameObject`). Заодно убрало проблемную
+  привязку и одно сериализованное поле.
 - **Решение (этап 1):** в сцене висел лишний `ProjectContext` (Zenject), ломавший сборку
   контейнера (`Tried to create multiple instances of ProjectContext`). Удалён; рантайм
   создаёт `ProjectContext` сам. В обычной сцене держать его не нужно.

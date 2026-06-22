@@ -202,6 +202,8 @@ MonoBehaviour:
   _settings: {fileID: 11400000, guid: c3b00c709b1f94f22a212add39c80449, type: 2}
   _extraSettings: {fileID: 11400000, guid: dbef4e388e430c94bbfb72e92bae03a2, type: 2}
   _camera: {fileID: 1632632087}
+  _pawnPrefab: {fileID: 7867577794656774221, guid: ac501584482b9924eb40c9701bdb60b9,
+    type: 3}
 --- !u!1 &410087039
 GameObject:
   m_ObjectHideFlags: 0

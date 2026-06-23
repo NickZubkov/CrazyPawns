@@ -27,6 +27,7 @@ namespace CrazyPawn
             Container.BindInterfacesAndSelfTo<PawnSpawner>().AsSingle();
             Container.BindInterfacesAndSelfTo<PawnDragSystem>().AsSingle();
             Container.BindInterfacesAndSelfTo<ConnectionService>().AsSingle();
+            Container.BindInterfacesAndSelfTo<BoardBuilder>().AsSingle();
 
             Container.BindFactory<ConnectionView, ConnectionViewFactory>()
                 .FromNewComponentOnNewGameObject()

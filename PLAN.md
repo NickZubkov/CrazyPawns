@@ -43,9 +43,9 @@
 - [x] Соединение НЕ блокирует перемещение; перемещение НЕ прерывает процесс соединения
 
 ## 5. Доска  *(опционально)*
-- [ ] Квадрат вдоль X/Z, центр 0, клетка 1.5×1.5, `CheckerboardSize` клеток
-- [ ] Шахматная раскраска (`BlackCellColor` / `WhiteCellColor`)
-- [ ] Границы доски используются логикой п.3
+- [x] Квадрат вдоль X/Z, центр 0, клетка 1.5×1.5, `CheckerboardSize` клеток (`BoardBuilder`, quad на Y=0)
+- [x] Шахматная раскраска (`BlackCellColor` / `WhiteCellColor`) — процедурная `Texture2D`, `FilterMode.Point`
+- [x] Границы доски используются логикой п.3 (размер quad = `IBoard.HalfExtent*2`, общий с `BoardModel`)
 
 ## 6. Камера  *(опционально)*
 - [ ] Драг ЛКМ — перемещение в Y=0
@@ -106,7 +106,18 @@
   `...System`), фабрика отдельным top-level классом (`ConnectionViewFactory`) — см.
   [[naming-service-impl-and-factories]]. Проверка: компиляция чистая, Play без ошибок, фабрика
   и `ConnectorsExcept` проверены через `execute_code`, соединения/подсветка/удаление
-  подтверждены вручную. *Дальше:* Этап 5 — визуал доски (`BoardView`).
+  подтверждены вручную. *Дальше:* Этап 5 — визуал доски.
+- **Сессия 5 (Этап 5 — визуал доски).** `BoardBuilder : IInitializable` строит доску процедурно
+  на старте: один quad на Y=0 (сторона = `IBoard.HalfExtent*2`, единый источник размера с
+  `BoardModel`), двусторонний (`_Cull=Off`); процедурная `Texture2D CheckerboardSize×CheckerboardSize`,
+  `FilterMode.Point`, без мипов, шахматка `((x+y)&1)` цветами `WhiteCellColor`/`BlackCellColor`;
+  материал — инстанс из `CrazyPawnExtraSettings.BoardMaterial` (URP/Unlit, белый) с процедурной
+  текстурой. Создан `BoardMaterial.mat` и проставлен в `CrazyPawnExtraSettings` через Unity-API
+  (`manage_scriptable_object`, без бага реимпорта из этапа 4); ассет пере-сериализован Unity в
+  каноничный вид (underscore-ключи). Биндинг `BindInterfacesAndSelfTo<BoardBuilder>().AsSingle()`.
+  Правка пользователя: имя без суффикса `View` (это сервис-конструктор, не MonoBehaviour) →
+  `BoardBuilder`. Проверка: компиляция чистая, доска подтверждена вручную. *Дальше:* Этап 6 —
+  камера (пан по пустому + зум на курсор).
 
 ## Открытые вопросы / решения
 - **Инъекция по интерфейсам — соразмерно:** потребляемые сервисы (`IInputService`,

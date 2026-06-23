@@ -20,6 +20,11 @@ namespace CrazyPawn
             return _a.Owner == pawn || _b.Owner == pawn;
         }
 
+        public bool Involves(Connector connector)
+        {
+            return _a == connector || _b == connector;
+        }
+
         public bool Matches(Connector first, Connector second)
         {
             return (_a == first && _b == second) || (_a == second && _b == first);

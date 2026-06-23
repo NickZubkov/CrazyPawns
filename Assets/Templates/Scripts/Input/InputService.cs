@@ -13,11 +13,13 @@ namespace CrazyPawn
         private readonly IObservable<PointerInfo> _pointerDown;
         private readonly IObservable<PointerInfo> _pointerUp;
         private readonly IObservable<PointerInfo> _pointerDrag;
+        private readonly IObservable<PointerInfo> _rightPointerDown;
         private readonly IObservable<float> _scroll;
-        
+
         public IObservable<PointerInfo> PointerDown => _pointerDown;
         public IObservable<PointerInfo> PointerUp => _pointerUp;
         public IObservable<PointerInfo> PointerDrag => _pointerDrag;
+        public IObservable<PointerInfo> RightPointerDown => _rightPointerDown;
         public IObservable<float> Scroll => _scroll;
 
         public InputService(Camera camera, IPawnRegistry registry)
@@ -37,6 +39,11 @@ namespace CrazyPawn
 
             _pointerDrag = Observable.EveryUpdate()
                 .Where(_ => Input.GetMouseButton(0))
+                .Select(_ => Sample())
+                .Share();
+
+            _rightPointerDown = Observable.EveryUpdate()
+                .Where(_ => Input.GetMouseButtonDown(1))
                 .Select(_ => Sample())
                 .Share();
 

@@ -1,8 +1,9 @@
+using UnityEngine;
 using Zenject;
 
 namespace CrazyPawn
 {
-    public class PawnSpawner : IInitializable
+    public class PawnSpawner : IPawnSpawner, IInitializable
     {
         private readonly PawnFactory _factory;
         private readonly CrazyPawnSettings _settings;
@@ -19,10 +20,19 @@ namespace CrazyPawn
         {
             for (var i = 0; i < _settings.InitialPawnCount; i++)
             {
-                var pawn = _factory.Create();
-                pawn.Position = GeometryUtils.RandomPointInDisk(_settings.InitialZoneRadius);
-                _registry.Add(pawn);
+                Spawn(GeometryUtils.RandomPointInDisk(_settings.InitialZoneRadius));
             }
+        }
+
+        public Pawn Spawn(Vector3 position)
+        {
+            position.y = 0f;
+
+            var pawn = _factory.Create();
+            pawn.Position = position;
+            _registry.Add(pawn);
+
+            return pawn;
         }
     }
 }

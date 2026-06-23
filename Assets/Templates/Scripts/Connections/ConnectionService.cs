@@ -82,6 +82,18 @@ namespace CrazyPawn
             }
         }
 
+        public void RemoveConnectorConnections(Connector connector)
+        {
+            for (var i = _connections.Count - 1; i >= 0; i--)
+            {
+                if (_connections[i].Involves(connector))
+                {
+                    _connections[i].Dispose();
+                    _connections.RemoveAt(i);
+                }
+            }
+        }
+
         private void OnPointerDown(PointerInfo down)
         {
             _down = down;

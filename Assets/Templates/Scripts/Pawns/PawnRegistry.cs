@@ -44,5 +44,23 @@ namespace CrazyPawn
         {
             return _pawnByBodyObject.TryGetValue(hitObject, out pawn);
         }
+
+        public IEnumerable<Connector> ConnectorsExcept(Pawn owner)
+        {
+            for (var i = 0; i < _pawns.Count; i++)
+            {
+                var pawn = _pawns[i];
+                if (pawn == owner)
+                {
+                    continue;
+                }
+
+                var connectors = pawn.Connectors;
+                for (var j = 0; j < connectors.Count; j++)
+                {
+                    yield return connectors[j];
+                }
+            }
+        }
     }
 }

@@ -32,7 +32,7 @@ namespace CrazyPawn
                 _bodyRenderer.sharedMaterial = deleteMaterial;
                 for (var i = 0; i < _connectors.Length; i++)
                 {
-                    _connectors[i].SetMaterial(deleteMaterial);
+                    _connectors[i].SetDeleteHighlight(deleteMaterial);
                 }
             }
             else
@@ -40,7 +40,7 @@ namespace CrazyPawn
                 _bodyRenderer.sharedMaterial = _baseMaterial;
                 for (var i = 0; i < _connectors.Length; i++)
                 {
-                    _connectors[i].RestoreMaterial();
+                    _connectors[i].ClearDeleteHighlight();
                 }
             }
         }

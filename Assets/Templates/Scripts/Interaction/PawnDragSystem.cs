@@ -10,15 +10,17 @@ namespace CrazyPawn
         private readonly IInputService _input;
         private readonly IBoard _board;
         private readonly IPawnRegistry _registry;
+        private readonly IConnectionService _connections;
         private readonly CrazyPawnSettings _settings;
 
         private readonly CompositeDisposable _disposables = new CompositeDisposable();
 
-        public PawnDragSystem(IInputService input, IBoard board, IPawnRegistry registry, CrazyPawnSettings settings)
+        public PawnDragSystem(IInputService input, IBoard board, IPawnRegistry registry, IConnectionService connections, CrazyPawnSettings settings)
         {
             _input = input;
             _board = board;
             _registry = registry;
+            _connections = connections;
             _settings = settings;
         }
 
@@ -62,6 +64,7 @@ namespace CrazyPawn
                 return;
             }
 
+            _connections.RemovePawnConnections(pawn);
             _registry.Remove(pawn);
             UnityEngine.Object.Destroy(pawn.gameObject);
         }

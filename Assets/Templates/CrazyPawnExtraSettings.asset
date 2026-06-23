@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80b412a1cf7b32a43881e92ef7a0c775, type: 3}
   m_Name: CrazyPawnExtraSettings
   m_EditorClassIdentifier: 
-  connectionLineMaterial: {fileID: 0}
-  connectionLineWidth: 0.07
-  dragThresholdPixels: 6
-  boardMaterial: {fileID: 0}
+  _connectionLineMaterial: {fileID: 2100000, guid: ef3ef557baa9b2547b669c5fc785acfa,
+    type: 2}
+  _connectionLineWidth: 0.07
+  _dragThresholdPixels: 6
+  _cellSize: 1.5
+  _boardMaterial: {fileID: 0}

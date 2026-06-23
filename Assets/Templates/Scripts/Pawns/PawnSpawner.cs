@@ -17,9 +17,9 @@ namespace CrazyPawn
 
         public void Initialize()
         {
-            for (int i = 0; i < _settings.InitialPawnCount; i++)
+            for (var i = 0; i < _settings.InitialPawnCount; i++)
             {
-                Pawn pawn = _factory.Create();
+                var pawn = _factory.Create();
                 pawn.Position = GeometryUtils.RandomPointInDisk(_settings.InitialZoneRadius);
                 _registry.Add(pawn);
             }

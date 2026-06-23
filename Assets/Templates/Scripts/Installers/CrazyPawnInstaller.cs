@@ -20,8 +20,12 @@ namespace CrazyPawn
                 .FromComponentInNewPrefab(_pawnPrefab)
                 .UnderTransformGroup("Pawns");
 
+            Container.BindInterfacesAndSelfTo<InputService>().AsSingle();
+            Container.BindInterfacesTo<BoardModel>().AsSingle();
+
             Container.BindInterfacesAndSelfTo<PawnRegistry>().AsSingle();
             Container.BindInterfacesAndSelfTo<PawnSpawner>().AsSingle();
+            Container.BindInterfacesAndSelfTo<PawnDragSystem>().AsSingle();
         }
     }
 }

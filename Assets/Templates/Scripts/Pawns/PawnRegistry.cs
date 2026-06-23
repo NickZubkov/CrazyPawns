@@ -16,8 +16,8 @@ namespace CrazyPawn
             _pawns.Add(pawn);
             _pawnByBodyObject[pawn.BodyCollider.gameObject] = pawn;
 
-            IReadOnlyList<Connector> connectors = pawn.Connectors;
-            for (int i = 0; i < connectors.Count; i++)
+            var connectors = pawn.Connectors;
+            for (var i = 0; i < connectors.Count; i++)
             {
                 _connectorByObject[connectors[i].gameObject] = connectors[i];
             }
@@ -28,8 +28,8 @@ namespace CrazyPawn
             _pawns.Remove(pawn);
             _pawnByBodyObject.Remove(pawn.BodyCollider.gameObject);
 
-            IReadOnlyList<Connector> connectors = pawn.Connectors;
-            for (int i = 0; i < connectors.Count; i++)
+            var connectors = pawn.Connectors;
+            for (var i = 0; i < connectors.Count; i++)
             {
                 _connectorByObject.Remove(connectors[i].gameObject);
             }

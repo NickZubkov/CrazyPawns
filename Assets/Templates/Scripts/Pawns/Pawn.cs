@@ -30,7 +30,7 @@ namespace CrazyPawn
             if (active)
             {
                 _bodyRenderer.sharedMaterial = deleteMaterial;
-                for (int i = 0; i < _connectors.Length; i++)
+                for (var i = 0; i < _connectors.Length; i++)
                 {
                     _connectors[i].SetMaterial(deleteMaterial);
                 }
@@ -38,7 +38,7 @@ namespace CrazyPawn
             else
             {
                 _bodyRenderer.sharedMaterial = _baseMaterial;
-                for (int i = 0; i < _connectors.Length; i++)
+                for (var i = 0; i < _connectors.Length; i++)
                 {
                     _connectors[i].RestoreMaterial();
                 }
